@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --icon-container-width: 64px;
+  --icon-container-height: 64px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #333;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  font-family: var(--font-ffxivicons);
+}
+
+.category {
+    width: var(--icon-container-width);
+    height: var(--icon-container-height);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(160deg, #848484 0%, #3d352f 80%);
+    font-family: ff14icons;
+    font-size: var(--icon-container-width);
+    color: #1e1e1e;
+    text-decoration: none;
+
+    &::before {
+        content: var(--icon);
+    }
+
+    & svg {
+        width: calc(var(--icon-container-width) * 0.8);
+        height: calc(var(--icon-container-height) * 0.8);
+    }
+}
+
+.category-1 {
+    background: linear-gradient(160deg, #FAF9BE 0%, #CCA13D 80%);
+}
+.category-2 {
+    background: linear-gradient(160deg, #D9DBDD 0%, #808786 80%);
+}
+
+.category-3 {
+    background: linear-gradient(160deg, #F2BB96 0%, #B26221 80%);
+}
+.category-3 svg {
+    filter: drop-shadow(1px 2px 1px #F2BB96AA);
+}
+
+.category-4 {
+    background: linear-gradient(160deg, #D8F6FF 0%, #8DB9C4 80%);
+}
+.category-4 svg {
+    filter: drop-shadow(0px 2px 1px #D8F6FFAA);
+}
+
+@media (width < 40rem) {
+  :root {
+    --icon-container-width: 48px;
+    --icon-container-height: 48px
+  }
+}

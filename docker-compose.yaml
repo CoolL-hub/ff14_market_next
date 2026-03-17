@@ -1,0 +1,9 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_PASSWORD: ff14test14
+      POSTGRES_USER: ff14
+      POSTGRES_DB: ff14market
+    ports:
+      - "5432:5432" 

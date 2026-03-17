@@ -1,65 +1,147 @@
-import Image from "next/image";
+import { getCategories } from "@src/lib/data/categories";
+import { getCategoryGroups } from "@src/lib/data/category-groups";
+import prisma from "@src/lib/db";
+import Link from "next/link";
 
-export default function Home() {
+import styles from "./home.module.scss";
+import ItemsSearch from "@src/ui/ItemsSearch/ItemsSearch";
+
+const ICONS_UNICODE: Record<string, string> = {
+  ["Gladiator's Arms"]: "\\f001",
+  ["Marauder's Arms"]: "\\f003",
+  ["Dark Knight's Arms"]: "\\f032",
+  ["Gunbreaker's Arms"]: "\\f037",
+  ["Lancer's Arms"]: "\\f004",
+  ["Reaper's Arms"]: "\\f039",
+  ["Pugilist's Arms"]: "\\f002",
+  ["Samurai's Arms"]: "\\f034",
+  ["Rogue's Arms"]: "\\f106",
+  ["Viper's Arms"]: "\\f030",
+  ["Archer's Arms"]: "\\f005",
+  ["Machinist's Arms"]: "\\f031",
+  ["Dancer's Arms"]: "\\f038",
+  ["Thaumaturge's Arms"]: "\\f108",
+  ["Arcanist's Arms"]: "\\f109",
+  ["Red Mage's Arms"]: "\\f035",
+  ["Pictomancer's Arms"]: "\\f",
+  ["Conjurer's Arms"]: "\\f107",
+  ["Scholar's Arms"]: "\\f028",
+  ["Astrologian's Arms"]: "\\f171",
+  ["Sage's Arms"]: "\\f040",
+  ["Carpenter's Tools"]: "\\f008",
+  ["Blacksmith's Tools"]: "\\f009",
+  ["Armorer's Tools"]: "\\f010",
+  ["Goldsmith's Tools"]: "\\f011",
+  ["Leatherworker's Tools"]: "\\f012",
+  ["Weaver's Tools"]: "\\f013",
+  ["Alchemist's Tools"]: "\\f014",
+  ["Culinarian's Tools"]: "\\f015",
+  ["Miner's Tools"]: "\\f016",
+  ["Botanist's Tools"]: "\\f017",
+  ["Fisher's Tools"]: "\\f018",
+  ["Fishing Tackle"]: "\\f123",
+  ["Shields"]: "\\f110",
+  ["Head"]: "\\f114",
+  ["Body"]: "\\f083",
+  ["Hands"]: "\\f085",
+  ["Legs"]: "\\f087",
+  ["Feet"]: "\\f088",
+  ["Earrings"]: "\\f089",
+  ["Necklaces"]: "\\f090",
+  ["Bracelets"]: "\\f091",
+  ["Rings"]: "\\f092",
+
+  ["Medicine"]: "\\f",
+  ["Ingredients"]: "\\f",
+  ["Meals"]: "\\f",
+  ["Seafood"]: "\\f",
+  ["Stone"]: "\\f",
+  ["Metal"]: "\\f",
+  ["Lumber"]: "\\f",
+  ["Cloth"]: "\\f117",
+  ["Leather"]: "\\f116",
+  ["Bone"]: "\\f144",
+  ["Reagents"]: "\\f118",
+  ["Dyes"]: "\\f147",
+  ["Weapon Parts"]: "\\f148",
+  ["Materia"]: "\\f150",
+  ["Crystals"]: "\\f",
+  ["Catalysts"]: "\\f152",
+  ["Miscellany"]: "\\f153",
+  ["Seasonal Miscellany"]: "\\f154",
+  ["Registrable Miscellany"]: "\\f180",
+  ["Minions"]: "\\f155",
+  ["Airship/Submersible Components"]: "\\f169",
+  ["Orchestrion Components"]: "\\f173",
+  ["Exterior Fixtures"]: "\\f160",
+  ["Interior Fixtures"]: "\\f161",
+  ["Outdoor Furnishings"]: "\\f168",
+  ["Furnishings"]: "\\f164",
+  ["Chairs and Beds"]: "\\f165",
+  ["Tables"]: "\\f162",
+  ["Tabletop"]: "\\f163",
+  ["Wall-mounted"]: "\\f166",
+  ["Rugs"]: "\\f167",
+  ["Gardening Items"]: "\\f174",
+  ["Paintings"]: "\\f175",
+};
+
+export default async function Home() {
+  const categoryGroups = await prisma.categoryGroups.findMany({
+    orderBy: {
+      id: "asc",
+    },
+    include: {
+      categories: {
+        orderBy: {
+          nOrder: "asc",
+        },
+      },
+    },
+  });
+
+  function getUnicode(name: string): string {
+    return ICONS_UNICODE[name] ?? "";
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div>
+      <div className="categories-container">
+        {categoryGroups &&
+          categoryGroups.length > 0 &&
+          categoryGroups.map((group) => (
+            <div
+              key={group.id}
+              className={`group-category-container ${styles.container}`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+              <div className={`group-category ${styles.wrapper}`}>
+                <div className={`${styles.categoryGroupTitle} max-lg:text-center`}>
+                  {group.name}
+                </div>
+                <div className={`${styles.categoriesGrid}`}>
+                  {group.categories &&
+                    group.categories.length > 0 &&
+                    group.categories
+                      .filter((category) => category.groupId === group.id)
+                      .map((category) => (
+                        <Link
+                          key={category.id}
+                          className={`category category-${group.id}`}
+                          title={category.name}
+                          role="button"
+                          href={`/${category.slug}`}
+                          style={
+                            {
+                              "--icon": `'${getUnicode(category.name)}'`,
+                            } as React.CSSProperties
+                          }
+                        />
+                      ))}
+                </div>
+              </div>
+            </div>
+          ))}
+      </div>
     </div>
   );
 }

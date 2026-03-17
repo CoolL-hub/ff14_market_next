@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model CategoryGroups {
+  id         Int          @id
+  name       String       @unique
+  slug       String?      @unique
+  categories Categories[]
+
+  @@map("category_groups")
+}
+
+model Categories {
+  id     Int     @id
+  name   String  @unique
+  slug   String? @unique
+  nOrder Int     @map("n_order")
+
+  categoryGroup CategoryGroups @relation(fields: [groupId], references: [id])
+  groupId       Int            @map("group_id")
+
+  items Items[]
+
+  @@map("categories")
+}
+
+model Items {
+  id   Int     @id
+  name String  @unique
+  slug String? @unique
+
+  category   Categories @relation(fields: [categoryId], references: [id])
+  categoryId Int        @map("category_id")
+
+  @@map("items")
+}

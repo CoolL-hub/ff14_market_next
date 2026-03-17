@@ -1,0 +1,16 @@
+
+/* shared scaling logic */
+.sprite {
+  --scale: 1;
+
+  width: calc(var(--icon-size) * 1px * var(--scale));
+  height: calc(var(--icon-size) * 1px * var(--scale));
+
+  background-size:
+    calc(var(--sheet-w) * 1px * var(--scale))
+    calc(var(--sheet-h) * 1px * var(--scale));
+
+  background-position:
+    calc(var(--x) * 1px * var(--scale))
+    calc(var(--y) * 1px * var(--scale));
+}

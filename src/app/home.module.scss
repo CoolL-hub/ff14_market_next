@@ -1,0 +1,37 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  & .wrapper {
+    --col: var(--icon-container-width);
+    --gap: 16px;
+    --max-cols: 10;
+    --max-grid-width: calc(
+      var(--max-cols) * var(--col) + (var(--max-cols) - 1) * var(--gap)
+    );
+
+    max-width: var(--max-grid-width);
+    width: 100%;
+
+    & .categoryGroupTitle {
+      color: #fff;
+      margin: 20px 0;
+      font-size: 24px;
+    }
+
+    & .categoriesGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, var(--col));
+      gap: var(--gap);
+
+      // min-width: 0;
+      // max-width: var(--max-grid-width);
+      justify-content: center;
+    }
+
+    @media (width < 40rem) {
+      --gap: 8px;
+    }
+  }
+}
