@@ -1,4 +1,4 @@
-INSERT INTO items VALUES
+INSERT INTO items(id, name, category_id) VALUES
 (2,'Wind Crystal',1),
 (3,'Ice Shard',1),
 (4,'Wind Shard',1),
