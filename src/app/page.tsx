@@ -23,7 +23,7 @@ const ICONS_UNICODE: Record<string, string> = {
   ["Thaumaturge's Arms"]: "\\f108",
   ["Arcanist's Arms"]: "\\f109",
   ["Red Mage's Arms"]: "\\f035",
-  ["Pictomancer's Arms"]: "\\f",
+  ["Pictomancer's Arms"]: "\\f041",
   ["Conjurer's Arms"]: "\\f107",
   ["Scholar's Arms"]: "\\f028",
   ["Astrologian's Arms"]: "\\f171",
@@ -51,13 +51,13 @@ const ICONS_UNICODE: Record<string, string> = {
   ["Bracelets"]: "\\f091",
   ["Rings"]: "\\f092",
 
-  ["Medicine"]: "\\f",
-  ["Ingredients"]: "\\f",
-  ["Meals"]: "\\f",
-  ["Seafood"]: "\\f",
-  ["Stone"]: "\\f",
-  ["Metal"]: "\\f",
-  ["Lumber"]: "\\f",
+  ["Medicine"]: "\\f136",
+  ["Ingredients"]: "\\f137",
+  ["Meals"]: "\\f146",
+  ["Seafood"]: "\\f138",
+  ["Stone"]: "\\f120",
+  ["Metal"]: "\\f113",
+  ["Lumber"]: "\\f141",
   ["Cloth"]: "\\f117",
   ["Leather"]: "\\f116",
   ["Bone"]: "\\f144",
@@ -65,7 +65,7 @@ const ICONS_UNICODE: Record<string, string> = {
   ["Dyes"]: "\\f147",
   ["Weapon Parts"]: "\\f148",
   ["Materia"]: "\\f150",
-  ["Crystals"]: "\\f",
+  ["Crystals"]: "\\f151",
   ["Catalysts"]: "\\f152",
   ["Miscellany"]: "\\f153",
   ["Seasonal Miscellany"]: "\\f154",
@@ -86,7 +86,17 @@ const ICONS_UNICODE: Record<string, string> = {
   ["Paintings"]: "\\f175",
 };
 
-export default async function Home() {
+export async function generateStaticParams() {
+  return ["grid", "list"];
+}
+
+export default async function Home({ params, searchParams }: { params: string, searchParams: { v: "grid" | "list" } }) {
+  const reqParams = params;
+  const reqSearchParams = searchParams;
+
+  console.log(reqParams)
+  console.log(reqSearchParams)
+
   const categoryGroups = await prisma.categoryGroups.findMany({
     orderBy: {
       id: "asc",
@@ -106,7 +116,15 @@ export default async function Home() {
 
   return (
     <div>
-      <div className="categories-container">
+      <div className={`${styles.categoriesContainer}`}>
+        <div className="flex justify-between">
+          <span className="text-2xl font-bold">Groups</span>
+          <div className={`${styles.gridViewAs}`}>
+            <div className={`${styles.viewOption}`}>G</div>
+            <div className={`${styles.viewOption}`}>L</div>
+          </div>
+        </div>
+
         {categoryGroups &&
           categoryGroups.length > 0 &&
           categoryGroups.map((group) => (
