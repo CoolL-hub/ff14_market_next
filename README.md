@@ -1,5 +1,7 @@
 ## Prisma setup
 ```bash
+npx prisma generate
+
 # runs seed.ts script file
 npx prisma db seed
 
