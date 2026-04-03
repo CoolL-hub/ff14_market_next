@@ -14,7 +14,7 @@ export function getCategoryItemImages(categoryName: string, items: Items[]) {
       id: item.id,
       style: img
         ? {
-            backgroundImage: `url("/api/sprites/S${encodeURIComponent(categoryName)}HD.png")`,
+            backgroundImage: `url("/api/sprites/S${categoryName}HD.png")`,
             backgroundPosition: `${-img.wo}px ${-img.ho}px`,
             width: "64px",
             height: "64px",
